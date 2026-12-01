@@ -49,5 +49,48 @@
   window.addEventListener('hashchange', requestUpdate);
   if (document.fonts) document.fonts.ready.then(requestUpdate);
   backToTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' }); document.querySelector('.brand').focus({ preventScroll: true }); requestUpdate(); });
+
+  const metricCacheAge = 60 * 60 * 1000;
+  const validMetricCount = value => typeof value === 'string' && /^\d+(?:\.\d+)?[kmb]?$/i.test(value);
+  const refreshMetric = async (link, url, cacheKey, label, unit) => {
+    const badge = link.querySelector('.publication-metric');
+    const showCount = (count, updatedAt) => {
+      badge.querySelector('.metric-count').textContent = count;
+      badge.title = `${count} ${unit} (updated ${new Date(updatedAt).toISOString().slice(0, 10)})`;
+      link.setAttribute('aria-label', `${label}, ${count} ${unit}`);
+      requestUpdate();
+    };
+    // Keep the last known count when a visitor is offline or a provider is unavailable.
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey));
+      const age = Date.now() - cached?.updatedAt;
+      if (validMetricCount(cached?.count) && Number.isFinite(age) && age >= 0) {
+        showCount(cached.count, cached.updatedAt);
+        if (age < metricCacheAge) return;
+      }
+    } catch { /* Storage can be disabled in private browsing. */ }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(url, { signal: controller.signal, credentials: 'omit' });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!validMetricCount(data.message)) return;
+      const updatedAt = Date.now();
+      showCount(data.message, updatedAt);
+      try { localStorage.setItem(cacheKey, JSON.stringify({ count: data.message, updatedAt })); } catch { /* Counts still work without storage. */ }
+    } catch { /* The verified HTML fallback remains visible if loading fails. */ }
+    finally { clearTimeout(timeout); }
+  };
+  document.querySelectorAll('.publication-links [data-paper-id]').forEach(link => {
+    const paperId = link.dataset.paperId;
+    // Shields provides browser-readable JSON; alphaXiv's API restricts cross-origin access.
+    const params = new URLSearchParams({ url: `https://api.alphaxiv.org/papers/v3/legacy/${paperId}`, query: '$.paper.paper_group.metrics.public_total_votes', label: 'likes', cacheSeconds: '3600' });
+    refreshMetric(link, `https://img.shields.io/badge/dynamic/json.json?${params}`, `mercyai:likes:${paperId}`, 'alphaXiv', 'alphaXiv likes');
+  });
+  document.querySelectorAll('.publication-links [data-github-repo]').forEach(link => {
+    const repo = link.dataset.githubRepo;
+    refreshMetric(link, `https://img.shields.io/github/stars/${repo}.json?cacheSeconds=3600`, `mercyai:stars:${repo}`, 'Code', 'GitHub stars');
+  });
   update();
 })();
