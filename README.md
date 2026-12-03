@@ -2,7 +2,7 @@
 
 **M.S. Student · Applied Statistics · Xi'an Jiaotong University**
 
-[GitHub](https://github.com/MERCYAI) · [Biography](#biography) · [News](#news) · [Publications](#publications) · [Internship](#internship) · [Education](#education)
+[GitHub](https://github.com/MERCYAI) · [Biography](#biography) · [News](#news) · [Publications](#publications) · [Projects](#projects) · [Internship](#internship) · [Education](#education)
 
 ## Biography
 
@@ -25,6 +25,16 @@ Haoyun Tang\*, **Baqiao Deng\***, Enjin Zhou, Songwen Tian, Keyao Xu, Bowen Jing
 [arXiv](https://arxiv.org/abs/2611.21258) · [alphaXiv](https://www.alphaxiv.org/abs/2611.21258) · [Project](https://thinkwam-project.github.io/) · [Code](https://github.com/HaoyunT/Thinkwam)
 
 A latent world-action model that rethinks predicted futures to refine robot actions.
+
+## Projects
+
+**ThinkWAM Real-Robot Deployment (Galaxea A1Z)**
+
+<a href="https://mercyai.github.io/MERCYAI/assets/thinkwam-real-robot.mp4"><img src="./assets/thinkwam-real-robot-poster.jpg" alt="ThinkWAM real-robot pick-and-place on a Galaxea A1Z arm" width="480" /></a>
+
+Real-robot pick-and-place with ThinkWAM on a Galaxea A1Z arm. Demonstrations cover multiple target objects, color distractors, purple lighting, and human disturbances. Video shown at 2× speed.
+
+[Demo](https://mercyai.github.io/MERCYAI/assets/thinkwam-real-robot.mp4) · [Website](https://thinkwam-project.github.io/) · [Code](https://github.com/HaoyunT/Thinkwam)
 
 ## Internship
 

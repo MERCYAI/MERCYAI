@@ -90,6 +90,20 @@ h3{margin:0;color:var(--ink);font-size:1rem;font-weight:650;line-height:1.5}
 .metric-icon{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .metric-star{fill:currentColor;stroke:none}
 
+.project{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center;padding:14px 0;border-top:1px dashed var(--theme-line);border-bottom:1px dashed var(--theme-line)}
+.project-media{min-width:0;margin:0}
+.project-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--theme-line);border-radius:8px;background:#000;object-fit:contain}
+.project-video:focus-visible{outline:2px solid var(--theme-text);outline-offset:5px}
+.project-media figcaption{margin-top:7px;color:var(--ink);font-size:.8125rem;line-height:1.6;text-align:center}
+.project-content{min-width:0}.project-content h3{font-size:1rem;font-weight:800;line-height:1.6}
+.project-description{margin:8px 0;color:var(--ink);font-size:.9375rem;line-height:1.7}
+.project-tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0;padding:0;list-style:none}
+.project-tags li{padding:2px 8px;border-radius:4px;background:var(--theme-surface);color:var(--theme-text);font-size:.75rem;line-height:1.7}
+.project-links{display:flex;flex-wrap:wrap;margin-top:8px}
+.project-links a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);font-size:.875rem;font-weight:700}
+.project-links a+a::before{content:"|";margin:0 10px;color:var(--theme-text);font-weight:400}
+.project-links a:hover{color:var(--theme-text);text-decoration:underline}
+
 .experience-list{list-style:none;margin:0;padding:0}
 .experience-item{display:grid;grid-template-columns:156px minmax(0,1fr);gap:24px;align-items:center;padding:20px;border:1px solid var(--theme-line);border-radius:7px;background:var(--theme-surface)}
 .organization-logo-link{display:flex;align-items:center;justify-content:center;width:156px;min-height:76px;padding:10px;background:#fff;border:1px solid var(--theme-line);border-radius:6px}
@@ -135,6 +149,8 @@ h3{margin:0;color:var(--ink);font-size:1rem;font-weight:650;line-height:1.5}
   .publication-image{width:100%;max-width:520px;height:auto;justify-self:center;margin:8px 0}
   .publication-image img{height:auto}
   .publication-content{width:100%;min-height:0}
+  .project{grid-template-columns:minmax(0,1fr);gap:16px}
+  .project-media{width:100%;max-width:520px;justify-self:center}
 }
 @media(max-width:760px){
   html{scroll-padding-top:88px}
