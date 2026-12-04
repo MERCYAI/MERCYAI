@@ -36,6 +36,14 @@ Real-robot pick-and-place with ThinkWAM on a Galaxea A1Z arm. Demonstrations cov
 
 [Demo](https://mercyai.github.io/MERCYAI/assets/thinkwam-real-robot.mp4) · [Website](https://thinkwam-project.github.io/) · [Code](https://github.com/HaoyunT/Thinkwam)
 
+**Being-H0.5 Dexterous Manipulation (DexJoCo)**
+
+<a href="https://mercyai.github.io/MERCYAI/assets/beingh05-dexjoco.mp4"><img src="./assets/beingh05-dexjoco-poster.jpg" alt="Being-H0.5 single-arm and dual-arm dexterous manipulation in DexJoCo" width="480" /></a>
+
+Post-training Being-H0.5 for dexterous manipulation with a multiscale action adapter and a dedicated hand expert. Separate single-arm and dual-arm policies demonstrate 11 DexJoCo tasks. Video shown at 2× speed.
+
+[Demo](https://mercyai.github.io/MERCYAI/assets/beingh05-dexjoco.mp4) · [Code](https://github.com/MERCYAI/BeingH05_dex)
+
 ## Internship
 
 **[Fangju Research Institute](https://www.astrogrid.world/about)** | Embodied AI Research Intern
