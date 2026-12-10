@@ -2,6 +2,6 @@
 
 M.S. student in Applied Statistics at Xi'an Jiaotong University.
 
-My research interests include world models, vision-language-action models, and dexterous manipulation.
+My research interests include Embodied AI, AI Agents, and JEPA.
 
 **[Personal Website](https://mercyai.github.io/MERCYAI/)**
