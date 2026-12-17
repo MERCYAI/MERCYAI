@@ -106,7 +106,11 @@
           </figure>
           <div class="project-content">
             <h3 id="show-harness-title">Show-Harness Pick-and-Place (reBot&nbsp;B601-DM)</h3>
-            <p class="project-description">After <strong>LoRA</strong> fine-tuning on 1,351 MuJoCo samples, <strong>Qwen3.5-2B</strong> achieved 72% success in closed-loop simulation. On the real arm, success rose from 2/10 zero-shot to 5/10 after fine-tuning.</p>
+            <div class="project-description" style="text-wrap:balance">
+              <p style="margin:0">I used <strong>LoRA</strong> to fine-tune <strong>Qwen3.5-2B</strong> on 1,351 MuJoCo samples.</p>
+              <p style="margin:0">With two views and IK, it succeeded in 72% of closed-loop simulations.</p>
+              <p style="margin:0">On the real arm, success rose from 2/10 zero-shot to 5/10 after tuning.</p>
+            </div>
             <ul class="project-tags" aria-label="Project topics"><li>VLM Fine-Tuning</li><li>Dual-View Perception</li><li>Inverse Kinematics</li></ul>
             <div class="project-links" aria-label="Show-Harness project resources">
               <a href="./assets/show-harness-b601.mp4" target="_blank" rel="noopener">Demo</a>
