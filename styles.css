@@ -39,8 +39,9 @@ strong{color:var(--theme-text);font-weight:700}img{display:block;max-width:100%;
   .main-content{margin-top:52px}
   .sidebar{position:sticky;top:65px;min-height:calc(100vh - 65px);justify-content:center;padding:24px 0 72px}
 }
-.profile-avatar{width:min(92%,248px);margin-bottom:14px}
-.profile-avatar img{width:100%;aspect-ratio:1;object-fit:cover}
+.profile-avatar{position:relative;width:min(92%,248px);margin-bottom:14px}
+.profile-avatar img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.avatar-accents{position:absolute;inset:0;width:100%;height:100%;color:var(--theme-text);fill:var(--theme-color);pointer-events:none}
 .profile-name{margin:0;font-size:1.5rem;font-weight:900;line-height:1.45}
 .profile-title{margin:0}
 .profile-title a:hover{text-decoration:underline}
